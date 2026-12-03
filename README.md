@@ -35,13 +35,13 @@ A gap is meant to look like a gap.
   "leagueOverRate": { "eng.1": 0.55 },
   "teams": { "359": { "elo": 1833.444, "attack": 0.591891, "...": 0 } },
   "build": { "refreshed": ["eng.1"], "stale": [], "gateWindow": {}, "seasonsCached": 288 },
-  "over25Prices": { "espn-401879301": 0.6431 }  // from 2026-12-03.1; see below
+  "over25Prices": { "espn-401879301": 0.6431 }  // 2026-12-03.1 only; see below
 }
 ```
 
 ### `over25Prices`: the bookmakers' over-2.5 price per fixture
 
-From model `2026-12-03.1`. Keyed by fixture id (`espn-<event id>`): BSD's consensus pre-match
+Only in snapshots of model `2026-12-03.1` (published 2026-12-03, withdrawn the same day; from `2026-12-03.2` no snapshot carries bookmaker prices). Keyed by fixture id (`espn-<event id>`): BSD's consensus pre-match
 over/under 2.5 price at build time, with the bookmaker margin removed. It is the over-2.5
 probability the app shows, and an over-2.5 pick needs it at `modelConfig.over25Market.marketFloor`
 and the model at `modelFloor`. Only fixtures BSD had priced are listed — prices open about five days
