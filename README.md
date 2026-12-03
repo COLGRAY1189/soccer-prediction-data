@@ -35,7 +35,7 @@ A gap is meant to look like a gap.
   "leagueOverRate": { "eng.1": 0.55 },
   "teams": { "359": { "elo": 1833.444, "attack": 0.591891, "...": 0 } },
   "build": { "refreshed": ["eng.1"], "stale": [], "gateWindow": {}, "seasonsCached": 288 },
-  "over25Prices": { "espn-401879301": 0.6431 }  // 2026-12-03.1 only; see below
+  "over25Prices": { "espn-401879301": 0.6431 },  // 2026-12-03.1 only; see below`n  "over25Form": { "leagues": { "eng.1": [1.4, 27.1] }, "teams": { "359": [2.1052, 0.9813, 38.4, 19.75] } }  // from 2026-12-03.3
 }
 ```
 
@@ -48,6 +48,13 @@ and the model at `modelFloor`. Only fixtures BSD had priced are listed — price
 before kickoff. Absent entirely when the build could not read BSD; the app then uses the older rule.
 
 Roughly 128 KB per snapshot.
+
+### `over25Form`: BSD match-statistics form for over 2.5
+
+From model `2026-12-03.3`. `leagues`: per league `[xg, touches]`, the mean per team per match of BSD
+expected goals and of touches in the opponent's penalty area. `teams`: per ESPN competitor id
+`[xgFor, xgAgainst, touchesFor, touchesAgainst]` — recency-weighted (half-life six matches) and shrunk
+towards the league mean. xG at 4 decimal places, touches at 2. Tuples keep the snapshot inside the 32 MB budget. Read with `modelConfig.over25Xg`. Absent when the build could not read BSD.
 
 ### `modelConfig` is duplicated in every snapshot, on purpose
 
